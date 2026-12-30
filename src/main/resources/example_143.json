@@ -1,0 +1,12 @@
+{
+  "id": 143,
+  "name": "snorlax",
+  "height": 21,
+  "weight": 4600,
+  "types": [ { "slot": 1, "type": { "name": "normal" } } ],
+  "abilities": [
+    { "slot": 1, "ability": { "name": "immunity" } },
+    { "slot": 2, "ability": { "name": "thick-fat" } },
+    { "slot": 3, "ability": { "name": "gluttony" } }
+  ]
+}

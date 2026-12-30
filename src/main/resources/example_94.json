@@ -1,0 +1,11 @@
+{
+  "id": 94,
+  "name": "gengar",
+  "height": 15,
+  "weight": 405,
+  "types": [
+    { "slot": 1, "type": { "name": "ghost" } },
+    { "slot": 2, "type": { "name": "poison" } }
+  ],
+  "abilities": [ { "slot": 1, "ability": { "name": "cursed-body" } } ]
+}
