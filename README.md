@@ -211,9 +211,9 @@ El .gitignore excluye la carpeta .idea y lo que genera la compilación (target, 
 
 Cada repetición mantiene la misma estructura: interfaz, puerto de servicio, adaptador HTTP, parser y modelo de datos.
 
-- Repetición 1 (26/12/2026): consulta de un Pokémon por su nombre en PokéAPI, con respuesta JSON.
-- Repetición 2 (27/12/2026): misma consulta y misma salida. La variación está en el parser: en la repetición 1 sacaba los campos del JSON uno a uno con JsonObject, y en esta usa fromJson con DTO.
-- Repetición 3 (28/12/2026): se mantiene el parser con DTO. La variación está en la consulta, que ahora se hace por id en vez de por nombre, y en la salida, que muestra también el id y las habilidades.
+- Repetición 1: consulta de Pokémon por su id en PokéAPI e informe en JSON con los nombres, los tipos sin repetir y el total.
+- Repetición 2: PENDIENTE
+- Repetición 3: PENDIENTE
 
 ## Uso de IA
 
