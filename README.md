@@ -79,7 +79,7 @@ kata3/
 - HttpPokemonService: implementa PokemonService haciendo la petición con HttpClient. Es el adaptador HTTP.
 - PokemonDto, TypeSlotDto, TypeDto, AbilitySlotDto y AbilityDto: records con la misma forma que el JSON de PokéAPI. Solo sirven para que Gson los rellene.
 - GsonPokemonParser: convierte el JSON en un PokemonDto con fromJson y después crea el Pokemon a partir de él.
-- PokemonReport: record con la forma del fichero de salida: los nombres, las habilidades sin repetir y el total de Pokémon.
+- PokemonReport: record con la forma del fichero de salida: los nombres, las alturas en centímetros y el total de Pokémon.
 - PokemonReportCreator: la transformación. Recibe una lista de Pokemon y devuelve un PokemonReport.
 - ReportWriter: interfaz de escritura. Su método write() recibe el informe.
 - GsonReportWriter: implementa ReportWriter. Convierte el informe a JSON con Gson y lo guarda en un fichero UTF-8.
@@ -139,11 +139,11 @@ Y de GET /pokemon/94 (example_94.json):
 Informe generado con los dos (expected_report.json):
 
 ```json
-{"names":["snorlax","gengar"],"abilities":["immunity","thick-fat","gluttony","cursed-body"],"total":2}
+{"names":["snorlax","gengar"],"heights":[210,150],"total":2}
 ```
 
 - names: los nombres, en el orden en que se piden.
-- abilities: las habilidades de todos ellos. Si una habilidad se repite, solo aparece una vez.
+- heights: la altura de cada uno en centímetros, en el mismo orden que los nombres.
 - total: cuántos Pokémon hay en el informe.
 
 ## Verificación
@@ -186,10 +186,10 @@ Error: The service response does not have the expected format
 --- Service unavailable ---
 Error: Could not connect to the service
 --- Report from known responses ---
-example_report.json: {"names":["snorlax","gengar"],"abilities":["immunity","thick-fat","gluttony","cursed-body"],"total":2}
+example_report.json: {"names":["snorlax","gengar"],"heights":[210,150],"total":2}
 OK: matches the expected report
 --- Report from the service ---
-report.json: {"names":["snorlax","gengar"],"abilities":["immunity","thick-fat","gluttony","cursed-body"],"total":2}
+report.json: {"names":["snorlax","gengar"],"heights":[210,150],"total":2}
 OK: matches the expected report
 ```
 
@@ -213,7 +213,7 @@ Cada repetición mantiene la misma estructura: interfaz, puerto de servicio, ada
 
 - Repetición 1: consulta de Pokémon por su id en PokéAPI e informe en JSON con los nombres, los tipos sin repetir y el total.
 - Repetición 2: misma consulta. La variación está en el informe, que guarda las habilidades sin repetir en vez de los tipos.
-- Repetición 3: PENDIENTE
+- Repetición 3: misma consulta. La variación está en el informe, que guarda la altura de cada Pokémon en centímetros en vez de las habilidades.
 
 ## Uso de IA
 
